@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antiqua</title>
+
+<link rel="icon" href="logo.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Jost',sans-serif;
+  background:#f9f6f0;
+  color:#1c1812;
+  overflow-x:hidden;
+}
+
+/* NAVBAR */
+nav{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:500;
+  padding:28px 72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  transition:all 0.5s;
+}
+nav.solid{
+  background:rgba(249,246,240,0.97);
+  backdrop-filter:blur(16px);
+  padding:18px 72px;
+  border-bottom:1px solid #e8e0d2;
+}
+.nav-logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;
+  font-weight:400;
+  color:#e29116;
+  letter-spacing:0.12em;
+  text-decoration:none;
+  text-transform:uppercase;
+}
+.nav-center{
+  display:flex;
+  gap:44px;
+  align-items:center;
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+}
+.nav-center a{
+  font-size:0.7rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:#e29116;
+  text-decoration:none;
+  font-weight:400;
+  transition:color 0.3s;
+}
+.nav-enquire{
+  font-size:0.68rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:#b8923a;
+  border:1px solid #b8923a;
+  padding:9px 22px;
+  text-decoration:none;
+  transition:all 0.3s;
+}
+.nav-enquire:hover{
+  background:#b8923a;
+  color:#fff;
+}
+
+/* SECTIONS */
+section{
+  padding:112px 72px;
+}
+.sec-heading{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,3.5vw,3rem);
+  font-weight:400;
+  line-height:1.2;
+  color:#1c1812;
+  margin-bottom: 40px;
+}
+.sec-heading em{
+  font-style:italic;
+  color:#b8923a;
+}
+
+/* HERO */
+#hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  padding:0 72px;
+}
+
+/* SLIDER SIPAS VIJAVE TE FOTOS (PA SHIGJETA) */
+.rhomb-slider {
+  position:absolute;
+  top:0;
+  right:0;
+  width:55%;
+  height:100%;
+  overflow:hidden;
+  clip-path: polygon(100% 0%, 20% 50%, 100% 100%);
+  z-index: 10;
+}
+.rhomb-slider .slide {
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0;
+  transition:opacity 1s ease-in-out;
+}
+.rhomb-slider .slide.active {
+  opacity:1;
+}
+
+/* CARDS LAYOUT */
+.cards-container {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 20px;
+  scrollbar-width: thin;
+}
+.card {
+  flex: 0 0 calc(16.66% - 17px);
+  min-width: 200px;
+  background: #fff;
+  border: 1px solid #e8e0d2;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  overflow: hidden;
+}
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+.card-image {
+  width: 100%;
+  height: 250px;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.5s ease;
+}
+.card:hover .card-image {
+  transform: scale(1.1);
+}
+.card-content {
+  padding: 20px;
+  background: #fff;
+  position: relative;
+  z-index: 2;
+}
+.card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  color: #1c1812;
+  font-weight: 500;
+}
+.card-price {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.85rem;
+  color: #b8923a;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+/* Scrollbar styling */
+.cards-container::-webkit-scrollbar { height: 4px; }
+.cards-container::-webkit-scrollbar-thumb { background: #e8e0d2; }
+/* RESPONSIVE DESIGN */
+
+/* Për Tablet dhe Celular */
+@media (max-width: 1024px) {
+  nav {
+    padding: 20px 30px;
+  }
+  nav.solid {
+    padding: 15px 30px;
+  }
+  .nav-center {
+    display: none; /* Fshehim menunë qendrore në celular për thjeshtësi */
+  }
+  section {
+    padding: 80px 30px;
+  }
+  #hero {
+    flex-direction: column;
+    text-align: center;
+    padding-top: 120px;
+  }
+  .rhomb-slider {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    margin-top: 40px;
+    clip-path: polygon(100% 0, 0 50%, 100% 100%); /* Trekëndëshi përshtatet për mobile */
+  }
+  .card {
+    flex: 0 0 calc(50% - 10px); /* 2 karta për rresht në tablet */
+  }
+}
+
+/* Për Celularë të vegjël */
+@media (max-width: 600px) {
+  .sec-heading {
+    font-size: 2.2rem;
+  }
+  #hero h1 {
+    font-size: 2.8rem;
+  }
+  .card {
+    flex: 0 0 100%; /* 1 kartë për rresht në celular */
+  }
+  #about .stats-row, #contact .details-grid {
+    flex-direction: column;
+    gap: 40px;
+  }
+  /* Rregullojmë distancat te Contact */
+  #contact div[style*="gap: 80px"] {
+    gap: 40px !important;
+    flex-direction: column;
+  }
+}
+/* RESPONSIVE PËR IPHONE (MOBILE) */
+@media (max-width: 768px) {
+  
+  /* 1. HIQET FARE SLIDERI ME FOTO */
+  .rhomb-slider {
+    display: none !important;
+  }
+
+  /* 2. HERO SECTION BËHET VETËM TEKST */
+  #hero {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 80vh; /* Zë pjesën më të madhe të ekranit */
+    padding: 0 25px !important;
+  }
+
+  #hero div[style*="flex:1"] {
+    flex: none !important;
+    width: 100%;
+  }
+
+  #hero h1 {
+    font-size: 3rem !important; /* Shkrim i madh dhe i qartë */
+    line-height: 1.1;
+  }
+
+  #hero p {
+    margin: 20px auto !important;
+    font-size: 1rem !important;
+  }
+
+  /* 3. NAVIGIMI DHE SEKSIONET E TJERA */
+  .nav-center {
+    display: none; /* Fsheh menunë e mesit */
+  }
+  
+  nav {
+    padding: 20px 20px !important;
+  }
+
+  section {
+    padding: 60px 20px !important;
+  }
+
+  /* Kartat bëhen më të mëdha për t'u parë mirë në dorë */
+  .card {
+    flex: 0 0 85% !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav id="navbar">
+<a href="#" class="nav-logo">Antiqua</a>
+<div class="nav-center">
+<a href="#destinations">Destinations</a>
+<a href="#packages">Journeys</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<section id="hero">
+<div style="flex:1; z-index: 5; position: relative;">
+<h1 style="font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5vw,5rem);color:#1c1812;">
+Travel Through <em>History</em>
+</h1>
+<p style="font-family:'Libre Baskerville',serif;font-size:0.92rem;color:#6b5f50;max-width:400px; margin-top: 15px;">
+We craft immersive journeys into the world's most storied civilisations — from Pharaonic Egypt to Silk Road empires.
+</p>
+<a href="#destinations" style="display:inline-block;margin-top:30px;background:#b8923a;color:#fff;padding:14px 36px;text-decoration:none;font-size:0.7rem; letter-spacing: 0.1em; text-transform: uppercase; transition: background 0.3s;">
+Explore Destinations
+</a>
+</div>
+
+<div class="rhomb-slider">
+  <img src="cairo.jpg" class="slide active">
+  <img src="athens.jpg" class="slide">
+  <img src="samrkand.jpg" class="slide">
+  <img src="petra.jpg" class="slide">
+  <img src="rome.jpg" class="slide">
+  <img src="kyoto.jpg" class="slide">
+
+</div>
+</section>
+
+<section id="destinations">
+<h2 class="sec-heading">Top Destinations</h2>
+<div class="cards-container">
+  <div class="card">
+    <div class="card-image" style="background-image: url('egypt.jpg')"></div>
+    <div class="card-content">
+      <h3 class="card-title">Cairo, Egypt</h3>
+      <p class="card-price">FROM $2,400</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-image" style="background-image: url('petra.jpg')"></div>
+    <div class="card-content">
+      <h3 class="card-title">Petra, Jordan</h3>
+      <p class="card-price">FROM $1,800</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-image" style="background-image: url('samrkand.jpg')"></div>
+    <div class="card-content">
+      <h3 class="card-title">Samarkand, Uzbekistan</h3>
+      <p class="card-price">FROM $3,100</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-image" style="background-image: url('athens.jpg')"></div>
+    <div class="card-content">
+      <h3 class="card-title">Athens, Greece</h3>
+      <p class="card-price">FROM $1,200</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-image" style="background-image: url('kyoto.jpg')"></div>
+    <div class="card-content">
+      <h3 class="card-title">Kyoto, Japan</h3>
+      <p class="card-price">FROM $2,900</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-image" style="background-image: url('rome.jpg')"></div>
+    <div class="card-content">
+      <h3 class="card-title">Rome, Italy</h3>
+      <p class="card-price">FROM $1,500</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="packages">
+<h2 class="sec-heading">Curated Journeys</h2>
+<div class="cards-container">
+  <div class="card">
+    <div class="card-image" style="background-image: url('silk.jpg')"></div>
+    <div class="card-content">
+      <h3 class="card-title">Silk Road Expedition</h3>
+      <p class="card-price">$4,500 / 12 DAYS</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-image" style="background-image: url('nile.jpg')"></div>
+    <div class="card-content">
+      <h3 class="card-title">Nile River Cruise</h3>
+      <p class="card-price">$3,200 / 8 DAYS</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-image" style="background-image: url('mayan.jpeg')"></div>
+    <div class="card-content">
+      <h3 class="card-title">Mayan Secrets</h3>
+      <p class="card-price">$2,800 / 10 DAYS</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-image" style="background-image: url('persian.jpg')"></div>
+    <div class="card-content">
+      <h3 class="card-title">Persian Heritage</h3>
+      <p class="card-price">$3,900 / 14 DAYS</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-image" style="background-image: url('ottoman.jpg')"></div>
+    <div class="card-content">
+      <h3 class="card-title">Ottoman Legacy</h3>
+      <p class="card-price">$2,100 / 7 DAYS</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-image" style="background-image: url('inca.jpg')"></div>
+    <div class="card-content">
+      <h3 class="card-title">Inca Trail</h3>
+      <p class="card-price">$3,400 / 9 DAYS</p>
+    </div>
+  </div>
+</div>
+</section>
+<section id="about" style="padding: 120px 72px; background: #f9f6f0; display: flex; justify-content: center;">
+  
+  <div style="max-width: 900px; text-align: center;">
+    <h2 class="sec-heading">The Art of <em>Timeless</em> Travel</h2>
+    
+    <p style="font-family:'Libre Baskerville', serif; font-size: 1.2rem; line-height: 1.8; color: #1c1812; margin-bottom: 30px; font-style: italic;">
+      "We believe that travel is not just a movement through space, but a descent into time."
+    </p>
+    
+    <p style="font-family:'Jost', sans-serif; font-size: 1.05rem; line-height: 1.9; color: #6b5f50; margin-bottom: 50px;">
+      At Antiqua, we are not merely travel agents; we are architects of cultural experiences. From the golden sands of Giza to the silent temples of Kyoto, our mission is to connect the modern traveler with the soul of ancient civilisations. 
+      <br><br>
+      Every itinerary is hand-crafted, blending the deep insights of historians with uncompromising luxury, ensuring that every step you take has a story to tell.
+    </p>
+
+    <div style="display: flex; justify-content: center; gap: 80px; border-top: 1px solid #e8e0d2; padding-top: 40px;">
+      <div>
+        <h4 style="font-family:'Playfair Display', serif; font-size: 2.5rem; color: #b8923a; font-weight: 400; margin-bottom: 5px;">15+</h4>
+        <p style="font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: #1c1812;">Years of Expertise</p>
+      </div>
+      <div>
+        <h4 style="font-family:'Playfair Display', serif; font-size: 2.5rem; color: #b8923a; font-weight: 400; margin-bottom: 5px;">40+</h4>
+        <p style="font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: #1c1812;">Ancient Wonders</p>
+      </div>
+      <div>
+        <h4 style="font-family:'Playfair Display', serif; font-size: 2.5rem; color: #b8923a; font-weight: 400; margin-bottom: 5px;">100%</h4>
+        <p style="font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: #1c1812;">Private Journeys</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+</section>
+
+<section id="contact" style="padding: 120px 72px; background: #f9f6f0; border-top: 1px solid #e8e0d2; display: flex; flex-direction: column; align-items: center; text-align: center;">
+  
+  <h2 class="sec-heading">Get in <em>Touch</em></h2>
+  
+  <p style="font-family:'Jost', sans-serif; color: #6b5f50; max-width: 600px; margin-bottom: 60px; line-height: 1.8; font-size: 1.05rem;">
+    Ready to plan your next historic journey? Reach out to our curators for a personalized itinerary or visit our office for a private consultation.
+  </p>
+
+  <div style="display: flex; gap: 80px; margin-bottom: 80px; flex-wrap: wrap; justify-content: center;">
+    
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <span style="color: #b8923a; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;">Phone</span>
+      <a href="tel:+355690000000" style="text-decoration: none; color: #1c1812; font-family: 'Playfair Display'; font-size: 1.3rem;">+1 (617) 366 9474</a>
+    </div>
+    
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <span style="color: #b8923a; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;">Email</span>
+      <a href="mailto:info@antiqua.com" style="text-decoration: none; color: #1c1812; font-family: 'Playfair Display'; font-size: 1.3rem;">info@antiqua.com</a>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <span style="color: #b8923a; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;">Location</span>
+      <p style="color: #1c1812; font-family: 'Playfair Display'; font-size: 1.3rem;">33 Furnace Ave , Quincy,MA</p>
+    </div>
+  </div>
+
+  <div style="border-top: 1px solid #e8e0d2; padding-top: 50px; width: 100%; max-width: 400px;">
+    <p style="font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: #b8923a; margin-bottom: 25px;">Follow our discoveries</p>
+    <div style="display: flex; gap: 40px; justify-content: center;">
+      <a href="#" style="text-decoration: none; color: #1c1812; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 1px solid transparent; transition: 0.3s;" onmouseover="this.style.borderBottom='1px solid #b8923a'" onmouseout="this.style.borderBottom='1px solid transparent'">Instagram</a>
+      <a href="#" style="text-decoration: none; color: #1c1812; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 1px solid transparent; transition: 0.3s;" onmouseover="this.style.borderBottom='1px solid #b8923a'" onmouseout="this.style.borderBottom='1px solid transparent'">Facebook</a>
+    </div>
+  </div>
+
+</section>
+
+<footer style="padding: 40px 72px; background: #f9f6f0; text-align: center;">
+  <p style="font-size: 0.6rem; letter-spacing: 0.15em; color: #b8923a; text-transform: uppercase;">
+    &copy; 2026 Antiqua  Travel.
+  </p>
+</footer>
+
+<footer style="padding: 40px 72px; background: #f9f6f0; border-top: 1px solid #e8e0d2; text-align: center;">
+  <p style="font-size: 0.7rem; letter-spacing: 0.1em; color: #6b5f50; text-transform: uppercase;">
+    &copy; 2024 Antiqua Cultural Travel. All Rights Reserved.
+  </p>
+</footer>
+<script>
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if(window.scrollY > 50){
+    navbar.classList.add('solid');
+  } else {
+    navbar.classList.remove('solid');
+  }
+});
+
+/* AUTO SLIDER (PA BUTONA) */
+document.addEventListener("DOMContentLoaded", function(){
+  let index = 0;
+  const slides = document.querySelectorAll('.rhomb-slider .slide');
+
+  function showNextSlide(){
+    slides[index].classList.remove('active');
+    index = (index + 1) % slides.length;
+    slides[index].classList.add('active');
+  }
+
+  setInterval(showNextSlide, 4500);
+});
+</script>
+
+</body>
+</html>
